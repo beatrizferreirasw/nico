@@ -149,6 +149,11 @@
     if (best) { best.pop = 0.01; chime(Math.floor(Math.random() * SCALE.length)); buzz(8); }
   });
 
+  function spring() {
+    document.body.classList.add("spring"); document.documentElement.classList.add("spring");
+    document.querySelector('meta[name="theme-color"]').content = "#f7cfd9";
+  }
+
   /* ---------------------------------------------------------- scenes */
   const ORDER = ["s-lantern", "s-letter", "s-gift", "s-reveal", "s-build", "s-omikuji"];
   let current = 0;
@@ -157,7 +162,7 @@
     document.querySelectorAll(".scene").forEach((s) => s.classList.toggle("active", s.id === id));
     current = i;
     document.querySelectorAll("#dots li").forEach((d, k) => d.classList.toggle("on", k <= i));
-    if (i >= 3 && mode !== "petal") { document.body.classList.add("spring"); setMode("petal"); document.querySelector('meta[name="theme-color"]').content = "#f7cfd9"; }
+    if (i >= 3 && mode !== "petal") { spring(); setMode("petal"); document.querySelector('meta[name="theme-color"]').content = "#f7cfd9"; }
     const scene = $(id); if (scene.classList.contains("scroll")) scene.scrollTop = 0;
   }
 
@@ -210,7 +215,7 @@
     gift.classList.add("open"); $("gift-hint").style.visibility = "hidden";
     buzz([30, 40, 60]); arpeggio([0, 2, 3, 4, 5, 7], 0.1);
     const r = gift.getBoundingClientRect();
-    setTimeout(() => { setMode("petal"); document.body.classList.add("spring"); burst(r.left + r.width / 2, r.top + r.height * 0.4, 60); }, 600);
+    setTimeout(() => { setMode("petal"); spring(); burst(r.left + r.width / 2, r.top + r.height * 0.4, 60); }, 600);
     setTimeout(() => go("s-reveal"), 2200);
   }
 
