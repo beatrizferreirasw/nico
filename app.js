@@ -25,7 +25,7 @@
       knotAria: "Untie the gift's knot",
       revealEyebrow: "Your gift is…",
       heroAlt: "Sakura Pavilion, a 3D wooden puzzle",
-      revealSub: "3D wooden puzzle · Rolife",
+      revealSub: "3D wooden puzzle",
       pieces: "pieces", time: "to build", difficulty: "difficulty",
       petalHint: "Tap the petals 🌸",
       explore: "Explore",
