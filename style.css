@@ -22,15 +22,21 @@ html.spring { background: #eab0c0; }
 body { height: 100%; height: 100dvh; }
 body {
   margin: 0; overflow: hidden; color: var(--washi); font: 400 17px/1.55 var(--body);
-  background: radial-gradient(120% 80% at 50% 0%, var(--night-2), var(--night) 60%, #0b0f22);
-  transition: background 1.6s ease;
+  background: transparent; /* colours come from html (edges) and .backdrop (the scene) */
   -webkit-tap-highlight-color: transparent; touch-action: manipulation; overscroll-behavior: none;
 }
-body.spring { background: radial-gradient(120% 80% at 50% 0%, #ffe9ef, #f7cfd9 45%, #eab0c0); color: var(--ink); }
+body.spring { color: var(--ink); }
+/* Full-screen backdrop pinned behind everything. Phone browsers tint the strips under the status
+   bar and the bottom toolbar from the page's edges, so these must be solid scene colours. */
+.backdrop { position: fixed; inset: -2px; z-index: -1; pointer-events: none;
+  background-color: #141a33;
+  background-image: radial-gradient(120% 80% at 50% 0%, var(--night-2), var(--night) 60%, #0b0f22);
+  transition: opacity 1.6s ease; }
+.backdrop::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease;
+  background-color: #f7cfd9; background-image: radial-gradient(120% 80% at 50% 0%, #ffe9ef, #f7cfd9 45%, #eab0c0); }
+body.spring .backdrop::after { opacity: 1; }
 #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
-.mist { position: fixed; inset: auto 0 0; height: 40%; z-index: 0; pointer-events: none;
-  background: linear-gradient(transparent, rgba(255, 255, 255, .06)); }
-body.spring .mist { background: linear-gradient(transparent, rgba(255, 255, 255, .45)); }
+.mist { display: none; }
 button { font: inherit; color: inherit; }
 img { max-width: 100%; display: block; }
 [hidden] { display: none !important; }
