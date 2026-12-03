@@ -42,15 +42,9 @@
       swipe: "← swipe →",
       next: "One last surprise",
       omiTitle: "Draw your omikuji",
-      omiText: "In Japan you draw an omikuji, a little paper fortune. Shake your phone or tap the box.",
-      omiAria: "Draw an omikuji",
-      daikichi: "Daikichi · Great blessing",
-      fortunes: [
-        "Great luck! 235 pieces of calm are coming, and a pavilion to keep on your shelf forever.",
-        "Cherry trees bloom for the patient. You have 3 hours of zen ahead.",
-        "Excellent fortune: no piece will be missing (count them anyway).",
-        "The new year brings travels, warm tea and petals falling all around you.",
-      ],
+      omiText: "At Japanese shrines you shake a wooden box until a numbered stick slides out, then receive the paper fortune with that number. Shake your phone or tap the box.",
+      omiAria: "Shake the omikuji box",
+      redraw: "Draw again",
       merry: "Merry Christmas, Nico! 🎄",
       again: "See the gift again",
     },
@@ -62,7 +56,6 @@
     document.querySelectorAll("[data-i18n-attr]").forEach((el) => {
       el.dataset.i18nAttr.split(";").forEach((pair) => { const [attr, key] = pair.split(":"); el.setAttribute(attr, t(key)); });
     });
-    if (!$("fortune").hidden) $("f-text").textContent = t("fortunes")[fortuneIdx];
   }
 
   /* ------------------------------------------------- koto-ish sounds */
@@ -239,24 +232,75 @@
   });
   $("to-omikuji").addEventListener("click", () => { chime(6); go("s-omikuji"); onShake = drawFortune; });
 
-  // 6 · omikuji fortune
-  let fortuneIdx = 0, drawn = false;
+  // 6 · omikuji: a full shrine fortune paper, only good news, with a Christmas mood
+  const OMIKUJI = {
+    verses: [
+      ["Snow settles softly on the pine,", "the lanterns glow along the way;", "what you wish for in the quiet", "finds its door by Christmas Day."],
+      ["The plum tree blooms through winter frost,", "the patient heart is never late;", "a gift unwrapped with careful hands", "brings joy well worth the wait."],
+      ["The temple bell rings through the snow,", "the moon is full, the house is warm;", "the road ahead is lit by friends,", "no wind can reach you in the storm."],
+      ["One petal falls and spring begins,", "one piece is placed, the hall will rise;", "build slowly, with a smiling heart:", "the finest things take shape in time."],
+    ],
+    rows: [
+      ["願望", "Wish", ["It will come true, and sooner than you think.", "Granted. Santa has already written it in his book.", "Already on its way, wrapped and ribboned."]],
+      ["待人", "The one you wait for", ["Arrives with good news and a warm smile.", "Is closer than you think, and coming with gifts.", "Will knock on your door when the snow falls."]],
+      ["恋愛", "Love", ["Warm as hot chocolate on a winter night.", "Someone special is thinking of you right now.", "Hearts gather around you like friends around a fire."]],
+      ["旅行", "Travel", ["Smooth roads and kind skies. Every journey ends somewhere you belong.", "A trip east brings cherry blossoms and joy.", "Pack light; happiness travels with you."]],
+      ["学問", "Study", ["Your patience builds great things, piece by piece.", "New skills bloom easily this season.", "Curiosity leads you to wonderful discoveries."]],
+      ["商売", "Work", ["Doors open and your talent is noticed.", "A season of steady success and good partners.", "What you build now will last for years."]],
+      ["健康", "Health", ["Strong as the evergreen pine through winter.", "Rested, bright and full of laughter.", "Good sleep, good food and good company."]],
+      ["失物", "Lost things", ["Found, usually where you least expect it.", "Will turn up soon, perhaps in a pocket of your winter coat.", "Returns to you, along with something even better."]],
+    ],
+    items: ["a cup of matcha", "a red scarf", "a wooden puzzle piece", "a cherry-blossom bookmark", "warm socks", "a paper lantern", "a box of mochi"],
+    colours: ["sakura pink", "lantern red", "pine green", "snow white", "golden yellow"],
+    directions: ["north, towards the snow", "east, towards the sunrise", "south, towards the sea", "west, towards the mountains"],
+    phrases: [["メリークリスマス", "Merī Kurisumasu", "Merry Christmas"], ["あけましておめでとう", "Akemashite omedetō", "Happy New Year"],
+      ["いつもありがとう", "Itsumo arigatō", "Thank you, always"], ["ゆめがかなう", "Yume ga kanau", "Your dream comes true"]],
+  };
+  const KANJI_DIGITS = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+  function kanjiNumber(n) { // 1–99 in kanji: 8 → 八, 25 → 二十五
+    const tens = Math.floor(n / 10), ones = n % 10;
+    return (tens ? (tens > 1 ? KANJI_DIGITS[tens] : "") + "十" : "") + KANJI_DIGITS[ones];
+  }
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function fortuneHTML(no) {
+    const verse = pick(OMIKUJI.verses), phrase = pick(OMIKUJI.phrases);
+    return `
+      <header class="s-head">
+        <p class="s-no">第${kanjiNumber(no)}番 · No. ${no}</p>
+        <p class="s-rank">大吉</p>
+        <p class="s-rank-en">Daikichi · Great blessing</p>
+      </header>
+      <span class="s-seal" aria-hidden="true">吉</span>
+      <p class="s-verse">${verse.map(esc).join("<br>")}</p>
+      <ul class="s-rows">${OMIKUJI.rows.map(([k, l, v]) => `<li><span class="k">${k}</span><span class="l">${esc(l)}</span><span class="v">${esc(pick(v))}</span></li>`).join("")}</ul>
+      <p class="s-small"><b>Lucky item:</b> ${esc(pick(OMIKUJI.items))}<br><b>Lucky colour:</b> ${esc(pick(OMIKUJI.colours))}<br><b>Lucky direction:</b> ${esc(pick(OMIKUJI.directions))}</p>
+      <p class="s-learn"><span class="lbl">Learn Japanese</span><span class="zh">${phrase[0]}</span><span class="py">${esc(phrase[1])}</span><span class="en">${esc(phrase[2])}</span></p>
+      <p class="s-foot">Tie it to a branch for luck · 桜</p>`;
+  }
+  let drawn = false;
   function drawFortune() {
     if (drawn) return; drawn = true; onShake = null;
-    const box = $("omibox");
-    box.classList.add("shake"); buzz([40, 60, 40]);
-    for (let k = 0; k < 6; k++) setTimeout(() => chime(k % 3), k * 110);
-    setTimeout(() => { box.classList.add("drawn"); chime(5); }, 1250);
+    const box = $("omibox"), no = 1 + Math.floor(Math.random() * 99);
+    $("stick").textContent = `第${kanjiNumber(no)}番`;
+    box.hidden = false; box.classList.remove("drawn"); void box.offsetWidth;
+    box.classList.add("shake"); buzz([40, 60, 40, 60, 40]);
+    for (let k = 0; k < 8; k++) setTimeout(() => chime(k % 3), k * 140);
+    setTimeout(() => { box.classList.remove("shake"); box.classList.add("drawn"); chime(5); }, 1550);
     setTimeout(() => {
-      fortuneIdx = Math.floor(Math.random() * T.en.fortunes.length);
-      $("f-text").textContent = t("fortunes")[fortuneIdx];
-      $("fortune").hidden = false; box.hidden = true;
+      const slip = $("fortune");
+      slip.innerHTML = fortuneHTML(no); slip.hidden = false; box.hidden = true;
+      slip.style.animation = "none"; void slip.offsetWidth; slip.style.animation = "";
       arpeggio([0, 2, 3, 4, 5, 7, 6, 7], 0.11);
-      const r = $("fortune").getBoundingClientRect(); burst(r.left + r.width / 2, r.top, 50);
+      const r = slip.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + 40, 50);
       setTimeout(() => { $("finale").hidden = false; }, 900);
-    }, 2100);
+    }, 2500);
   }
   $("omibox").addEventListener("click", drawFortune);
+  $("redraw").addEventListener("click", () => {
+    drawn = false; $("finale").hidden = true; $("fortune").hidden = true;
+    $("s-omikuji").scrollTop = 0; drawFortune();
+  });
   $("again").addEventListener("click", () => {
     drawn = false; $("omibox").hidden = false; $("omibox").classList.remove("shake", "drawn");
     $("fortune").hidden = true; $("finale").hidden = true;

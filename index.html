@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Maru+Gothic:wght@400;500;700&family=Yuji+Syuku&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <div class="backdrop" aria-hidden="true"></div>
@@ -105,20 +105,17 @@
       <button class="btn" id="to-omikuji" type="button" data-i18n="next">One last surprise</button>
     </section>
 
-    <!-- 6 · omikuji -->
-    <section class="scene" id="s-omikuji">
+    <!-- 6 · omikuji (shrine fortune) -->
+    <section class="scene scroll" id="s-omikuji">
       <h2 class="mincho h2" data-i18n="omiTitle">Draw your omikuji</h2>
-      <p class="sub narrow" data-i18n="omiText">In Japan you draw an omikuji, a little paper fortune. Shake your phone or tap the box.</p>
-      <button class="omibox" id="omibox" type="button" aria-label="Draw an omikuji" data-i18n-attr="aria-label:omiAria">
-        <span class="stick" id="stick">第八番</span>
-        <span class="omibody"><span>おみくじ</span></span>
+      <p class="sub narrow" data-i18n="omiText">At Japanese shrines you shake a wooden box until a numbered stick slides out, then receive the paper fortune with that number. Shake your phone or tap the box.</p>
+      <button class="mikuji" id="omibox" type="button" aria-label="Shake the omikuji box" data-i18n-attr="aria-label:omiAria">
+        <span class="drawn-stick" id="stick" aria-hidden="true"></span>
+        <span class="hexbox" aria-hidden="true"><span class="hex-top"></span><span class="hex-label">おみくじ</span></span>
       </button>
-      <article class="washi fortune" id="fortune" hidden>
-        <p class="f-kanji">大吉</p>
-        <p class="f-read" data-i18n="daikichi">Daikichi · Great blessing</p>
-        <p class="f-text" id="f-text"></p>
-      </article>
+      <article class="slip" id="fortune" hidden aria-live="polite"></article>
       <div class="finale" id="finale" hidden>
+        <button class="btn" id="redraw" type="button" data-i18n="redraw">Draw again</button>
         <p class="merry mincho" data-i18n="merry">Merry Christmas, Nico! 🎄</p>
         <p class="jp">メリークリスマス</p>
         <button class="btn ghost" id="again" type="button" data-i18n="again">See the gift again</button>
@@ -126,6 +123,6 @@
     </section>
   </main>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

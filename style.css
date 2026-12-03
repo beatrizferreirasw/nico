@@ -200,24 +200,60 @@ main { position: relative; z-index: 10; height: 100%; }
 .gallery figcaption { padding: 10px 14px 14px; color: var(--ink); font-size: 14px; font-weight: 500; text-align: left; }
 #s-build .btn { flex: none; margin-bottom: 10px; }
 
-/* ---------- 6 · omikuji ---------- */
-.omibox { position: relative; width: 120px; height: 190px; margin-top: 30px; border: 0; padding: 0; background: none; cursor: pointer; flex: none; }
-.omibody { position: absolute; inset: 40px 0 0; display: grid; place-items: center; border-radius: 10px;
-  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .06) 0 2px, transparent 2px 30px), linear-gradient(180deg, #c9874a, #9b5f2a);
-  box-shadow: inset 0 0 0 4px rgba(60, 30, 10, .25), 0 18px 30px -16px rgba(0, 0, 0, .5); }
-.omibody span { writing-mode: vertical-rl; padding: 10px 6px; background: var(--washi); color: var(--vermilion-deep);
-  font: 400 22px/1 var(--brush); border-radius: 3px; }
-.stick { position: absolute; left: 50%; top: 40px; width: 16px; height: 120px; margin-left: -8px; border-radius: 3px; z-index: -1;
-  background: linear-gradient(90deg, #ead7b0, #d6bd8c); writing-mode: vertical-rl; display: grid; place-items: start center; padding-top: 6px;
-  font: 700 10px/1 var(--mincho); color: var(--vermilion-deep); transition: transform .8s cubic-bezier(.3, 1.4, .5, 1); }
-.omibox.shake { animation: omishake .6s ease-in-out 2; }
-@keyframes omishake { 20% { transform: rotate(-12deg); } 50% { transform: rotate(10deg); } 80% { transform: rotate(-6deg); } }
-.omibox.drawn .stick { transform: translateY(-62px); }
-.fortune { width: min(100%, 340px); padding: 18px 22px; text-align: center; animation: unfold .9s cubic-bezier(.2, .9, .3, 1.2) both; }
-.f-kanji { margin: 0; font: 400 54px/1 var(--brush); color: var(--vermilion); }
-.f-read { margin: 6px 0 8px; font: 700 13px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
-.f-text { margin: 0; font-family: var(--mincho); font-weight: 700; font-size: 16px; }
-.finale { display: flex; flex-direction: column; align-items: center; gap: 4px; animation: unfold .9s ease both .4s; }
+/* ---------- 6 · omikuji: hexagonal shrine box ---------- */
+#s-omikuji { justify-content: flex-start; }
+.mikuji { position: relative; flex: none; width: 112px; height: 250px; margin-top: 90px; border: 0; padding: 0; background: none; cursor: pointer; }
+.hexbox { position: absolute; left: 0; right: 0; bottom: 0; height: 200px; border-radius: 4px;
+  /* three visible faces of the hexagonal prism: dark side, lit front, mid side */
+  background: linear-gradient(90deg, #6e4319 0 25%, #c9935a 25% 75%, #9a6a35 75% 100%);
+  box-shadow: inset 0 -10px 16px rgba(0, 0, 0, .25), 0 18px 30px -16px rgba(0, 0, 0, .55);
+  display: grid; place-items: center; }
+.hexbox::after { content: ""; position: absolute; left: 0; right: 0; bottom: 14px; height: 6px; background: rgba(40, 20, 5, .35); }
+.hex-top { position: absolute; left: 0; right: 0; top: -14px; height: 28px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #1a0d04 0 9px, #b3804a 10px, #d9a76c 70%); box-shadow: 0 2px 0 #6e4319; }
+.hex-label { writing-mode: vertical-rl; padding: 12px 6px; background: var(--washi); color: var(--vermilion-deep); font: 400 22px/1 var(--brush);
+  border-radius: 2px; box-shadow: 0 0 0 2px var(--vermilion); }
+.drawn-stick { position: absolute; left: 50%; bottom: 120px; width: 12px; height: 120px; margin-left: -6px; border-radius: 3px 3px 1px 1px; z-index: -1;
+  background: linear-gradient(90deg, #e7cf9d, #f6e6c2 50%, #d8b97e); box-shadow: 0 0 0 1px rgba(90, 60, 20, .25);
+  writing-mode: vertical-rl; display: grid; place-items: start center; padding-top: 8px;
+  font: 700 10px/1 var(--mincho); color: var(--vermilion-deep); transition: transform .9s cubic-bezier(.3, 1.5, .5, 1); }
+.mikuji.shake { animation: boxshake .5s ease-in-out 3; transform-origin: 50% 80%; }
+@keyframes boxshake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-150deg) translateY(-10px); } 60% { transform: rotate(-170deg); } }
+.mikuji.drawn .drawn-stick { transform: translateY(-96px); }
+
+/* the omikuji paper: washi, red double border, all good news */
+.slip { position: relative; flex: none; width: min(100%, 360px); margin-top: 8px; padding: 0 0 18px; color: var(--ink); text-align: center;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(170, 130, 90, .08) 0 2px, transparent 3px) 0 0 / 23px 19px,
+    linear-gradient(160deg, #fffaf0, #f7ecd8);
+  border-radius: 4px; box-shadow: 0 24px 50px -20px rgba(80, 20, 30, .55), inset 0 0 0 6px #fffaf0, inset 0 0 0 8px var(--vermilion), inset 0 0 0 10px #fffaf0, inset 0 0 0 11px var(--vermilion);
+  transform-origin: 50% 0; animation: unroll 1s cubic-bezier(.2, .9, .3, 1.1) both; }
+@keyframes unroll { from { transform: scaleY(.04); opacity: .2; } 60% { opacity: 1; } }
+.s-head { margin: 11px 11px 0; padding: 12px 10px 10px; background: var(--vermilion); color: #ffe7b0; }
+.s-no { margin: 0; font: 700 13px/1 var(--mincho); letter-spacing: .3em; opacity: .9; }
+.s-rank { margin: 6px 0 0; font: 400 40px/1 var(--brush); color: #ffd77a; text-shadow: 0 2px 0 rgba(0, 0, 0, .15); }
+.s-rank-en { margin: 6px 0 0; font: 700 11px/1 var(--body); letter-spacing: .28em; text-transform: uppercase; color: #fff3d6; }
+.s-verse { margin: 16px 24px 4px; font: 500 italic 16px/1.6 var(--mincho); color: #4a2c22; }
+.s-verse::before, .s-verse::after { content: "❄"; display: block; color: var(--vermilion); font-style: normal; font-size: 12px; opacity: .7; }
+.s-rows { list-style: none; margin: 10px 22px 0; padding: 0; text-align: left; }
+.s-rows li { display: grid; grid-template-columns: 44px 1fr; gap: 2px 10px; padding: 9px 0; border-top: 1px dashed rgba(158, 31, 23, .3); }
+.s-rows .k { grid-row: span 2; align-self: center; font: 400 22px/1 var(--brush); color: var(--vermilion); text-align: center; }
+.s-rows .l { font: 700 11px/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--vermilion-deep); }
+.s-rows .v { font-size: 14.5px; line-height: 1.4; }
+.s-lucky { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 14px 18px 0; }
+.s-lucky span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--vermilion); color: #fff3d6; font: 700 14px/1 var(--mincho); }
+.s-small { margin: 8px 22px 0; font-size: 13.5px; }
+.s-small b { color: var(--vermilion-deep); }
+.s-learn { margin: 14px 22px 0; padding: 10px 12px; border-radius: 6px; background: rgba(210, 58, 43, .07); box-shadow: inset 0 0 0 1px rgba(158, 31, 23, .2); }
+.s-learn .lbl { display: block; margin-bottom: 4px; font: 700 10px/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--vermilion-deep); opacity: .8; }
+.s-small { line-height: 1.7; }
+.s-learn .zh { display: block; font: 400 26px/1.1 var(--brush); color: var(--vermilion); }
+.s-learn .py { display: block; margin-top: 4px; font: 700 13px/1 var(--body); letter-spacing: .06em; }
+.s-learn .en { display: block; margin-top: 2px; font-size: 13px; opacity: .8; }
+.s-seal { position: absolute; right: 20px; bottom: 34px; width: 54px; height: 54px; display: grid; place-items: center; transform: rotate(12deg);
+  border: 3px solid var(--vermilion); border-radius: 10px; color: var(--vermilion); font: 400 30px/1 var(--brush); opacity: .75; background: rgba(255, 255, 255, .25); }
+.s-foot { margin: 14px 0 0; font: 700 10px/1 var(--body); letter-spacing: .3em; text-transform: uppercase; color: var(--vermilion-deep); opacity: .7; }
+.finale { display: flex; flex-direction: column; align-items: center; gap: 6px; padding-bottom: 20px; animation: unfold .9s ease both .4s; }
 .merry { margin: 6px 0 0; font-size: clamp(26px, 8vw, 34px); font-weight: 800; color: var(--vermilion-deep); }
 .jp { margin: 0; font: 400 22px/1 var(--brush); opacity: .75; }
 
