@@ -1,8 +1,7 @@
-# 桜 Para o Nico
+# 桜 For Nico
 
 A small, phone-first gift page: Santa is late, but he brought a **Sakura Pavilion** 3D wooden puzzle.
-Plain HTML, CSS and JavaScript, no build step. Portuguese and English (follows the phone's language,
-with a toggle).
+Plain HTML, CSS and JavaScript, no build step. In English.
 
 Live: https://beatrizferreirasw.github.io/nico/
 
@@ -21,6 +20,6 @@ python3 -m http.server 8770
 Then open http://localhost:8770.
 
 ## Files
-- `index.html`, `style.css`, `app.js`: the page (texts for both languages are at the top of `app.js`)
+- `index.html`, `style.css`, `app.js`: the page (all texts are at the top of `app.js`)
 - `img/`: product photos
 - `.github/workflows/deploy.yml`: publishes the site to GitHub Pages on every push to `main`

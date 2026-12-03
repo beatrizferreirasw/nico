@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="pt">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Para o Nico · 桜</title>
-  <meta name="description" content="O Pai Natal chegou atrasado… mas trouxe um presente.">
+  <title>For Nico · 桜</title>
+  <meta name="description" content="Santa is late… but he brought a gift.">
   <meta name="theme-color" content="#141a33">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,35 +19,34 @@
   <header class="bar">
     <ol class="dots" id="dots" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
     <span class="spacer"></span>
-    <button class="chip" id="lang" type="button" aria-label="Language">EN</button>
-    <button class="chip" id="sound" type="button" aria-label="Som">♪</button>
+    <button class="chip" id="sound" type="button" aria-label="Sound">♪</button>
   </header>
 
   <main>
     <!-- 1 · lantern -->
     <section class="scene active" id="s-lantern">
       <p class="vert" aria-hidden="true">遅れてごめんね</p>
-      <button class="lantern" id="lantern" type="button" data-i18n-attr="aria-label:lanternAria">
+      <button class="lantern" id="lantern" type="button" aria-label="Light the lantern" data-i18n-attr="aria-label:lanternAria">
         <span class="l-string"></span>
         <span class="l-cap top"></span>
         <span class="l-body"><span class="l-kanji">聖夜</span></span>
         <span class="l-cap bottom"></span>
         <span class="l-tassel"></span>
       </button>
-      <p class="hint" data-i18n="lanternHint">Toca na lanterna para a acender 🏮</p>
+      <p class="hint" data-i18n="lanternHint">Tap the lantern to light it 🏮</p>
     </section>
 
     <!-- 2 · Santa's letter -->
     <section class="scene" id="s-letter">
       <article class="washi letter">
         <span class="hanko" aria-hidden="true">サンタ</span>
-        <h1 class="mincho" data-i18n="letterTitle">Querido Nico,</h1>
-        <p data-i18n="letter1">O Pai Natal chegou atrasado este ano… 🎅</p>
-        <p data-i18n="letter2">Diz que se perdeu entre as cerejeiras de Quioto e ficou demasiado tempo a ver as pétalas cair.</p>
-        <p data-i18n="letter3">Mas não veio de mãos vazias: trouxe-te um presente que se constrói peça a peça.</p>
-        <p class="sign" data-i18n="letterSign">— Pai Natal (atrasado, mas com estilo)</p>
+        <h1 class="mincho" data-i18n="letterTitle">Dear Nico,</h1>
+        <p data-i18n="letter1">Santa is running late this year… 🎅</p>
+        <p data-i18n="letter2">He says he got lost among the cherry trees of Kyoto and spent far too long watching the petals fall.</p>
+        <p data-i18n="letter3">But he didn't come empty-handed: he brought you a gift you build piece by piece.</p>
+        <p class="sign" data-i18n="letterSign">— Santa (late, but in style)</p>
       </article>
-      <button class="btn" id="to-gift" type="button" data-i18n="openGift">Ver o presente 🎁</button>
+      <button class="btn" id="to-gift" type="button" data-i18n="openGift">See the gift 🎁</button>
     </section>
 
     <!-- 3 · furoshiki gift -->
@@ -56,71 +55,71 @@
         <div class="glow"></div>
         <div class="box"><div class="lid"></div><div class="base"><span>贈</span></div></div>
         <div class="cloth"><div class="flap f1"></div><div class="flap f2"></div><div class="flap f3"></div><div class="flap f4"></div></div>
-        <button class="knot" id="knot" type="button" data-i18n-attr="aria-label:knotAria"><span></span><span></span><i></i></button>
+        <button class="knot" id="knot" type="button" aria-label="Untie the gift's knot" data-i18n-attr="aria-label:knotAria"><span></span><span></span><i></i></button>
       </div>
-      <p class="hint" id="gift-hint"><span data-i18n="giftHint">Puxa o nó para baixo para desatar o furoshiki</span><br><small data-i18n="giftHint2">(ou agita o telemóvel)</small></p>
+      <p class="hint" id="gift-hint"><span data-i18n="giftHint">Pull the knot down to untie the furoshiki</span><br><small data-i18n="giftHint2">(or shake your phone)</small></p>
     </section>
 
     <!-- 4 · reveal -->
     <section class="scene" id="s-reveal">
-      <p class="eyebrow" data-i18n="revealEyebrow">O teu presente é…</p>
+      <p class="eyebrow" data-i18n="revealEyebrow">Your gift is…</p>
       <figure class="hero">
-        <img src="img/hero.jpg" alt="Sakura Pavilion, puzzle 3D em madeira" width="1100" height="1100" data-i18n-attr="alt:heroAlt">
+        <img src="img/hero.jpg" width="1100" height="1100" alt="Sakura Pavilion, a 3D wooden puzzle" data-i18n-attr="alt:heroAlt">
         <span class="seal" aria-hidden="true">桜</span>
       </figure>
       <h2 class="title">Sakura Pavilion</h2>
-      <p class="sub" data-i18n="revealSub">Puzzle 3D em madeira · Rolife</p>
+      <p class="sub" data-i18n="revealSub">3D wooden puzzle · Rolife</p>
       <ul class="stats">
-        <li><b>235</b><span data-i18n="pieces">peças</span></li>
-        <li><b>≈ 3 h</b><span data-i18n="time">de montagem</span></li>
-        <li><b class="stars">★★<i>★★★</i></b><span data-i18n="difficulty">dificuldade</span></li>
+        <li><b>235</b><span data-i18n="pieces">pieces</span></li>
+        <li><b>≈ 3 h</b><span data-i18n="time">to build</span></li>
+        <li><b class="stars">★★<i>★★★</i></b><span data-i18n="difficulty">difficulty</span></li>
       </ul>
-      <p class="hint small" data-i18n="petalHint">Toca nas pétalas 🌸</p>
-      <button class="btn" id="to-build" type="button" data-i18n="explore">Explorar</button>
+      <p class="hint small" data-i18n="petalHint">Tap the petals 🌸</p>
+      <button class="btn" id="to-build" type="button" data-i18n="explore">Explore</button>
     </section>
 
     <!-- 5 · build + gallery -->
     <section class="scene scroll" id="s-build">
-      <h2 class="mincho h2" data-i18n="buildTitle">Do caos à calma</h2>
-      <p class="sub" data-i18n="buildSub">Arrasta para montar o pavilhão</p>
+      <h2 class="mincho h2" data-i18n="buildTitle">From chaos to calm</h2>
+      <p class="sub" data-i18n="buildSub">Drag to build the pavilion</p>
       <div class="assemble" id="assemble">
         <img class="a-done" src="img/table.jpg" alt="" width="1000" height="1000">
         <img class="a-parts" src="img/exploded.jpg" alt="" width="1000" height="1000">
-        <p class="a-msg" id="a-msg" data-i18n="built">Montado! Agora é a tua vez ✨</p>
+        <p class="a-msg" id="a-msg" data-i18n="built">Built! Now it's your turn ✨</p>
       </div>
       <label class="slider">
-        <span data-i18n="parts">Peças</span>
-        <input id="build" type="range" min="0" max="100" value="0" data-i18n-attr="aria-label:buildAria">
-        <span data-i18n="done">Montado</span>
+        <span data-i18n="parts">Pieces</span>
+        <input id="build" type="range" min="0" max="100" value="0" aria-label="Build the pavilion" data-i18n-attr="aria-label:buildAria">
+        <span data-i18n="done">Built</span>
       </label>
 
       <div class="gallery" id="gallery">
-        <figure><img src="img/building.jpg" alt="" loading="lazy" width="1000" height="1000"><figcaption data-i18n="cap1">Peça a peça, sem cola nem pressa</figcaption></figure>
-        <figure><img src="img/tree.jpg" alt="" loading="lazy" width="1000" height="1000"><figcaption data-i18n="cap2">Cerejeiras em camadas de madeira</figcaption></figure>
-        <figure><img src="img/lake.jpg" alt="" loading="lazy" width="800" height="800"><figcaption data-i18n="cap3">Um pavilhão à beira do lago</figcaption></figure>
-        <figure><img src="img/display.jpg" alt="" loading="lazy" width="1000" height="1000"><figcaption data-i18n="cap4">Fica lindo na estante ou na secretária</figcaption></figure>
+        <figure><img src="img/building.jpg" alt="" loading="lazy" width="1000" height="1000"><figcaption data-i18n="cap1">Piece by piece, no glue, no rush</figcaption></figure>
+        <figure><img src="img/tree.jpg" alt="" loading="lazy" width="1000" height="1000"><figcaption data-i18n="cap2">Cherry trees in layers of wood</figcaption></figure>
+        <figure><img src="img/lake.jpg" alt="" loading="lazy" width="800" height="800"><figcaption data-i18n="cap3">A pavilion by the lake</figcaption></figure>
+        <figure><img src="img/display.jpg" alt="" loading="lazy" width="1000" height="1000"><figcaption data-i18n="cap4">Lovely on a shelf or a desk</figcaption></figure>
       </div>
-      <p class="hint small" data-i18n="swipe">← desliza →</p>
-      <button class="btn" id="to-omikuji" type="button" data-i18n="next">Uma última surpresa</button>
+      <p class="hint small" data-i18n="swipe">← swipe →</p>
+      <button class="btn" id="to-omikuji" type="button" data-i18n="next">One last surprise</button>
     </section>
 
     <!-- 6 · omikuji -->
     <section class="scene" id="s-omikuji">
-      <h2 class="mincho h2" data-i18n="omiTitle">Tira o teu omikuji</h2>
-      <p class="sub narrow" data-i18n="omiText">No Japão tira-se um omikuji, um papelinho da sorte. Agita o telemóvel ou toca na caixa.</p>
-      <button class="omibox" id="omibox" type="button" data-i18n-attr="aria-label:omiAria">
+      <h2 class="mincho h2" data-i18n="omiTitle">Draw your omikuji</h2>
+      <p class="sub narrow" data-i18n="omiText">In Japan you draw an omikuji, a little paper fortune. Shake your phone or tap the box.</p>
+      <button class="omibox" id="omibox" type="button" aria-label="Draw an omikuji" data-i18n-attr="aria-label:omiAria">
         <span class="stick" id="stick">第八番</span>
         <span class="omibody"><span>おみくじ</span></span>
       </button>
       <article class="washi fortune" id="fortune" hidden>
         <p class="f-kanji">大吉</p>
-        <p class="f-read" data-i18n="daikichi">Daikichi · Grande sorte</p>
+        <p class="f-read" data-i18n="daikichi">Daikichi · Great blessing</p>
         <p class="f-text" id="f-text"></p>
       </article>
       <div class="finale" id="finale" hidden>
-        <p class="merry mincho" data-i18n="merry">Feliz Natal, Nico! 🎄</p>
+        <p class="merry mincho" data-i18n="merry">Merry Christmas, Nico! 🎄</p>
         <p class="jp">メリークリスマス</p>
-        <button class="btn ghost" id="again" type="button" data-i18n="again">Ver o presente outra vez</button>
+        <button class="btn ghost" id="again" type="button" data-i18n="again">See the gift again</button>
       </div>
     </section>
   </main>

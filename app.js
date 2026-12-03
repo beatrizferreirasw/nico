@@ -10,49 +10,6 @@
 
   /* ------------------------------------------------------------ words */
   const T = {
-    pt: {
-      docTitle: "Para o Nico · 桜",
-      lanternHint: "Toca na lanterna para a acender 🏮",
-      lanternAria: "Acender a lanterna",
-      letterTitle: "Querido Nico,",
-      letter1: "O Pai Natal chegou atrasado este ano… 🎅",
-      letter2: "Diz que se perdeu entre as cerejeiras de Quioto e ficou demasiado tempo a ver as pétalas cair.",
-      letter3: "Mas não veio de mãos vazias: trouxe-te um presente que se constrói peça a peça.",
-      letterSign: "— Pai Natal (atrasado, mas com estilo)",
-      openGift: "Ver o presente 🎁",
-      giftHint: "Puxa o nó para baixo para desatar o furoshiki",
-      giftHint2: "(ou agita o telemóvel)",
-      knotAria: "Desatar o nó do presente",
-      revealEyebrow: "O teu presente é…",
-      heroAlt: "Sakura Pavilion, puzzle 3D em madeira",
-      revealSub: "Puzzle 3D em madeira · Rolife",
-      pieces: "peças", time: "de montagem", difficulty: "dificuldade",
-      petalHint: "Toca nas pétalas 🌸",
-      explore: "Explorar",
-      buildTitle: "Do caos à calma",
-      buildSub: "Arrasta para montar o pavilhão",
-      buildAria: "Montar o pavilhão",
-      parts: "Peças", done: "Montado",
-      built: "Montado! Agora é a tua vez ✨",
-      cap1: "Peça a peça, sem cola nem pressa",
-      cap2: "Cerejeiras em camadas de madeira",
-      cap3: "Um pavilhão à beira do lago",
-      cap4: "Fica lindo na estante ou na secretária",
-      swipe: "← desliza →",
-      next: "Uma última surpresa",
-      omiTitle: "Tira o teu omikuji",
-      omiText: "No Japão tira-se um omikuji, um papelinho da sorte. Agita o telemóvel ou toca na caixa.",
-      omiAria: "Tirar um omikuji",
-      daikichi: "Daikichi · Grande sorte",
-      fortunes: [
-        "Grande sorte! Vêm aí 235 peças de calma e um pavilhão eterno na tua estante.",
-        "As cerejeiras florescem para quem tem paciência. Tens 3 horas de zen pela frente.",
-        "Sorte excelente: nenhuma peça vai faltar (mas conta-as na mesma).",
-        "O novo ano traz viagens, chá quente e pétalas a cair à tua volta.",
-      ],
-      merry: "Feliz Natal, Nico! 🎄",
-      again: "Ver o presente outra vez",
-    },
     en: {
       docTitle: "For Nico · 桜",
       lanternHint: "Tap the lantern to light it 🏮",
@@ -97,19 +54,15 @@
       again: "See the gift again",
     },
   };
-  let lang = store.get("lang", (navigator.language || "en").toLowerCase().startsWith("pt") ? "pt" : "en");
-  const t = (k) => T[lang][k] ?? T.pt[k] ?? k;
+  const t = (k) => T.en[k] ?? k;
   function applyLang() {
-    document.documentElement.lang = lang;
     document.title = t("docTitle");
     document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
     document.querySelectorAll("[data-i18n-attr]").forEach((el) => {
       el.dataset.i18nAttr.split(";").forEach((pair) => { const [attr, key] = pair.split(":"); el.setAttribute(attr, t(key)); });
     });
-    $("lang").textContent = lang === "pt" ? "EN" : "PT";
     if (!$("fortune").hidden) $("f-text").textContent = t("fortunes")[fortuneIdx];
   }
-  $("lang").addEventListener("click", () => { lang = lang === "pt" ? "en" : "pt"; store.set("lang", lang); applyLang(); chime(4); });
 
   /* ------------------------------------------------- koto-ish sounds */
   let ac = null, muted = store.get("muted", false);
@@ -289,7 +242,7 @@
     for (let k = 0; k < 6; k++) setTimeout(() => chime(k % 3), k * 110);
     setTimeout(() => { box.classList.add("drawn"); chime(5); }, 1250);
     setTimeout(() => {
-      fortuneIdx = Math.floor(Math.random() * T.pt.fortunes.length);
+      fortuneIdx = Math.floor(Math.random() * T.en.fortunes.length);
       $("f-text").textContent = t("fortunes")[fortuneIdx];
       $("fortune").hidden = false; box.hidden = true;
       arpeggio([0, 2, 3, 4, 5, 7, 6, 7], 0.11);
